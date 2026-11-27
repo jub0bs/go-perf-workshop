@@ -86,3 +86,15 @@ func TestBouncerCheck(t *testing.T) {
 		t.Run(c.desc, f)
 	}
 }
+
+func BenchmarkBouncerCheck(b *testing.B) {
+	for _, c := range cases {
+		f := func(b *testing.B) {
+			bouncer := party.NewBouncer(c.guests...)
+			for b.Loop() {
+				bouncer.Check(c.csv)
+			}
+		}
+		b.Run(c.desc, f)
+	}
+}
